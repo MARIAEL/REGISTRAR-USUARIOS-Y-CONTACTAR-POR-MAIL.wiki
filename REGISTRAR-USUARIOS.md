@@ -17,6 +17,7 @@ sendEmail: function(data){
 
 ### Hanna code registeruser.php  
 
+Creamos este hanna code en ProcessWire  
 ```
 <?php
 
@@ -69,6 +70,7 @@ sendEmail: function(data){
 
 ### Hanna code sendemail.php  
 
+Y también este hanna code en ProcessWire  
 ```
 <?php
 
@@ -106,6 +108,8 @@ sendEmail: function(data){
 
 ### uso  
 
+En el archivo en que lo vayamos a utilizar, p.e. contacto.php  
+
 ```
 <script>
 
@@ -131,6 +135,8 @@ sendEmail: function(data){
 ```
 
 ### formulario  
+
+Ejemplo de formulario en html que hemos de poner en el archivo donde lo vayamos a utitlizar.   
 
 ```
 <input type="text" class="form-control" ng-model="name" placeholder="Nombre" required="">
