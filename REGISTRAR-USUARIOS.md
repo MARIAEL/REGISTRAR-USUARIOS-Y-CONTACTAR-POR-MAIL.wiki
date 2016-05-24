@@ -153,4 +153,6 @@ Ejemplo de formulario en html que hemos de poner en el archivo donde lo vayamos 
 ```
 ```
 <button type="submit"  ng-click="registra()">Regístrame</button>
-```
+```  
+
+Revisar que el ng-model y ng-click sean correctos.  
