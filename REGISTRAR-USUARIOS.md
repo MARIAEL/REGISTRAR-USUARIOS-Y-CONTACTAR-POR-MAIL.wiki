@@ -60,3 +60,66 @@ registeruser: function(data){
 
 ```  
 
+### Hanna code sendemail.php  
+
+```
+<?php
+
+	header("Content-type: application/json");
+	//////////////////////////////////////////////////////////////
+	// 					Get post Data
+	//////////////////////////////////////////////////////////////
+
+	$request = file_get_contents('php://input');
+	$data = json_decode($request,true);
+	
+	
+		$to = $data["to"];
+		$subject = $data["subject"];
+		$messsage = $data["messsage"];
+
+		//  coje el usuario de la configuración de WireMailSmtp
+		$data = wire('modules')->getModuleConfigData('WireMailSmtp');
+		$me = $data["smtp_user"];
+		
+		$mail = wireMail();
+		if($mail->className != 'WireMailSmtp') {
+		    echo "Debes instalar el módulo WireMailSmtp. Encontrado: {$mail->className}";
+		    return;
+		}
+
+		$mail->from($me)->to($to); 
+		$mail->subject( $subject ); 
+		$mail->bodyHTML($message);
+
+		if( $mail->send() ) { echo $me. " ha enviado email sent to ".$to; return; }
+		else { echo "fallo no se ha podido enviar"; return; }
+
+```
+
+### uso  
+
+```
+<script>
+
+    app.controller('RegistroCtrl', function ($scope, pw) {
+
+    	$scope.registra=function(){
+	    	pw.registeruser({ 'name':$scope.name, 'email':$scope.email, 'email2':$scope.email2, 'password':$scope.password})
+	    	.then(function(data){
+	    		$scope.name='';
+	    		$scope.email='';
+	    		$scope.email2='';
+	    		$scope.password='';
+	    		// MENSAJE DE REGISTRADO CON EXITO
+	    		pw.sendEmail({'to':$scope.email, 'subject':'Registrado en nuestra empresa','message':'<p>Te has suscrito</p>'})
+	    		.then(function(data){})
+	    	})    		
+    	}
+
+
+    });
+
+</script>
+```
+
