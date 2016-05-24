@@ -18,6 +18,9 @@ sendEmail: function(data){
 ### Hanna code registeruser.php  
 
 Creamos este hanna code en ProcessWire  
+(Recordar que hay que crear su correspondiente hijo en web-service)  
+
+
 ```
 <?php
 
