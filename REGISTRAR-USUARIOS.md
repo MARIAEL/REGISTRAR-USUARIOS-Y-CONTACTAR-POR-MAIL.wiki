@@ -6,6 +6,11 @@ registeruser: function(data){
 	return response.data;
   });
 },
+sendEmail: function(data){ 
+   return $http.post( webService + "sendemail/", {'data':data} ).then(function(response){
+	return response.data;
+   });
+},
 ```  
 
 ### Hanna code registeruser.php  
