@@ -123,3 +123,18 @@ registeruser: function(data){
 </script>
 ```
 
+### formulario  
+
+```
+<input type="text" class="form-control" ng-model="name" placeholder="Nombre" required="">
+```
+```
+<input type="email" ng-model="email2" placeholder="Email" style="display:none">
+```
+
+```
+<input type="password" placeholder="Password">
+```
+```
+<button type="submit"  ng-click="registra()">Regístrame</button>
+```
