@@ -1,5 +1,7 @@
 ### factories.js  
 
+Añadir los siguientes scripts a los que ya tenemos.  
+
 ```
 registeruser: function(data){ 
    return $http.post( webService + "registeruser/", {'data':data} ).then(function(response){
